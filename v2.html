@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Saleh Belaid — WordPress Solutions Engineer</title>
+  <meta name="description"
+    content="Elite WordPress Solutions Engineer & Systems Architect. Scalable architectures, custom plugins, WooCommerce, and API integrations for global enterprises.">
+  <meta name="keywords"
+    content="WordPress Developer, WooCommerce Developer, Custom WordPress Plugins, WordPress Engineer, مطور ووردبريس">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════════ */
+    :root {
+      --void: #050505;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --amber-glow: rgba(245, 158, 11, 0.25);
+      --blue: #3B82F6;
+      --blue-dim: rgba(59, 130, 246, 0.1);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(245, 158, 11, 0.4);
+      --font-en: 'Space Grotesk', system-ui, sans-serif;
+      --font-ar: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      --mono: 'Fira Code', monospace;
+      --r: 14px;
+      --r-sm: 8px;
+    }
+
+    [data-theme="light"] {
+      --void: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface2: #F1F5F9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(245, 158, 11, 0.5);
+    }
+
+    /* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden
+    }
+
+    body {
+      font-family: var(--font-en);
+      background: var(--void);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.4s;
+    }
+
+    [lang="ar"] body,
+    [dir="rtl"] body {
+      font-family: var(--font-ar)
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--void)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--amber);
+      border-radius: 2px
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit
+    }
+
+    /* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5%, 80px);
+      background: rgba(5, 5, 5, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.5s;
+    }
+
+    [data-theme="light"] #nav {
+      background: rgba(250, 250, 250, 0.85)
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo span {
+      color: var(--muted)
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-link:hover {
+      color: var(--amber)
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .nav-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber)
+    }
+
+    .nav-btn.active {
+      background: var(--amber);
+      color: #000;
+      border-color: var(--amber);
+      font-weight: 600
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700
+    }
+
+    /* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px clamp(20px, 5%, 80px) 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.07) 0%, transparent 65%);
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.08)
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4)
+      }
+
+      70% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0)
+      }
+    }
+
+    h1.hero-title {
+      font-size: clamp(44px, 7.5vw, 88px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    [dir="rtl"] h1.hero-title {
+      letter-spacing: 0;
+      line-height: 1.15
+    }
+
+    h1.hero-title .hi {
+      color: var(--amber)
+    }
+
+    h1.hero-title .lo {
+      color: var(--muted);
+      font-weight: 300
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 19px);
+      color: var(--muted);
+      max-width: 560px;
+      margin-top: 24px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 44px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .cta-primary {
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #000;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.25);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.4)
+    }
+
+    .cta-secondary {
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+
+    .cta-secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--amber)
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .hero-stat-num {
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ══════════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════════ */
+    section {
+      padding: 100px clamp(20px, 5%, 80px)
+    }
+
+    .sec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .sec-tag::before {
+      content: '//'
+    }
+
+    h2.sec-title {
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.08;
+    }
+
+    [dir="rtl"] h2.sec-title {
+      letter-spacing: 0;
+      line-height: 1.2
+    }
+
+    .sec-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 14px;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ══════════════════════════════════════════
+   BENTO GRID (CASE STUDIES)
+══════════════════════════════════════════ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 12px;
+      margin-top: 56px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--amber-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(245, 158, 11, 0.25);
+      transform: translateY(-2px)
+    }
+
+    .bento-card:hover::before {
+      opacity: 1
+    }
+
+    .bc-1 {
+      grid-column: span 7;
+      grid-row: span 2
+    }
+
+    .bc-2 {
+      grid-column: span 5;
+      grid-row: span 2
+    }
+
+    .bc-3 {
+      grid-column: span 5;
+      grid-row: span 2
+    }
+
+    .bc-4 {
+      grid-column: span 7;
+      grid-row: span 2
+    }
+
+    @media(max-width:900px) {
+
+      .bc-1,
+      .bc-2,
+      .bc-3,
+      .bc-4 {
+        grid-column: span 12
+      }
+    }
+
+    .bc-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bc-type {
+      font-size: 10px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h3.bc-title {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    [dir="rtl"] h3.bc-title {
+      letter-spacing: 0;
+      line-height: 1.3
+    }
+
+    .bc-problem {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .bc-metrics {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: auto
+    }
+
+    .bc-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .bc-metric-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: -0.02em;
+    }
+
+    .bc-metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em
+    }
+
+    /* Tall card: add flex column */
+    .bc-1,
+    .bc-2,
+    .bc-3,
+    .bc-4 {
+      display: flex;
+      flex-direction: column
+    }
+
+    /* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+    #services {
+      background: var(--surface)
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 56px;
+    }
+
+    .svc-card {
+      padding: 30px;
+      border-radius: var(--r);
+      background: var(--void);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    [dir="rtl"] .svc-card::after {
+      transform-origin: right
+    }
+
+    .svc-card:hover {
+      border-color: rgba(245, 158, 11, 0.2);
+      transform: translateY(-3px)
+    }
+
+    .svc-card:hover::after {
+      transform: scaleX(1)
+    }
+
+    .svc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .svc-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .svc-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .svc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.12);
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════════════════
+   OPEN SOURCE
+══════════════════════════════════════════ */
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 56px;
+    }
+
+    .oss-card {
+      padding: 28px 30px;
+      border-radius: var(--r);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .oss-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px)
+    }
+
+    .oss-name {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--amber)
+    }
+
+    .oss-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65
+    }
+
+    .oss-meta {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    /* ══════════════════════════════════════════
+   ABOUT STRIP
+══════════════════════════════════════════ */
+    #about {
+      background: var(--surface)
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 56px;
+    }
+
+    @media(max-width:800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px
+      }
+    }
+
+    .about-p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .about-p strong {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px
+    }
+
+    .alink {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+      font-family: var(--mono);
+    }
+
+    .alink:hover {
+      border-color: var(--border-hover);
+      color: var(--amber)
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px
+    }
+
+    .skill-name {
+      color: var(--text)
+    }
+
+    .skill-pct {
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 12px
+    }
+
+    .skill-track {
+      height: 2px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--amber);
+      border-radius: 1px;
+      width: 0%;
+      transition: width 1.2s ease;
+    }
+
+    /* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+    #contact {
+      text-align: center
+    }
+
+    .contact-wrap {
+      max-width: 660px;
+      margin: 0 auto
+    }
+
+    .contact-headline {
+      font-size: clamp(38px, 6vw, 70px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1.03;
+      margin: 20px 0 20px;
+    }
+
+    [dir="rtl"] .contact-headline {
+      letter-spacing: 0;
+      line-height: 1.15
+    }
+
+    .contact-headline .gold {
+      color: var(--amber)
+    }
+
+    .contact-sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    @media(max-width:480px) {
+      .contact-cards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .contact-card {
+      padding: 20px;
+      border-radius: var(--r);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px)
+    }
+
+    .cc-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em
+    }
+
+    .cc-val {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .contact-form {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .fgrp {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .fgrp label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em
+    }
+
+    .fgrp input,
+    .fgrp textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .fgrp input:focus,
+    .fgrp textarea:focus {
+      border-color: var(--amber)
+    }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    @media(max-width:500px) {
+      .frow {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .btn-send {
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #000;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.25s;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .btn-send:hover {
+      box-shadow: 0 0 50px rgba(245, 158, 11, 0.3);
+      transform: translateY(-1px)
+    }
+
+    /* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+    footer {
+      padding: 28px clamp(20px, 5%, 80px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.2s
+    }
+
+    .footer-links a:hover {
+      color: var(--amber)
+    }
+
+    /* ══════════════════════════════════════════
+   HACKATHON BADGE
+══════════════════════════════════════════ */
+    .award-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .award-badge strong {
+      color: var(--amber)
+    }
+
+    /* ══════════════════════════════════════════
+   ANIMATIONS & REVEAL
+══════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease
+    }
+
+    .reveal.on {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .reveal-d1 {
+      transition-delay: 0.1s
+    }
+
+    .reveal-d2 {
+      transition-delay: 0.2s
+    }
+
+    .reveal-d3 {
+      transition-delay: 0.3s
+    }
+
+    /* ══════════════════════════════════════════
+   MOBILE
+══════════════════════════════════════════ */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 199;
+    }
+
+    .mobile-menu.open {
+      display: flex
+    }
+
+    .mobile-menu a {
+      font-size: 16px;
+      color: var(--text);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--muted);
+      border-radius: 1px;
+      transition: all 0.3s
+    }
+
+    @media(max-width:768px) {
+      .nav-center {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      section {
+        padding: 80px clamp(20px, 5%, 80px)
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero-stats {
+        gap: 24px
+      }
+
+      .hero-stat-num {
+        font-size: 24px
+      }
+    }
+
+    /* ══════════════════════════════════════════
+   CURSOR DOT
+══════════════════════════════════════════ */
+    #cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.05s, width 0.15s, height 0.15s, opacity 0.15s;
+      mix-blend-mode: screen;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s, width 0.2s, height 0.2s, opacity 0.2s;
+    }
+
+    @media(hover:none) {
+
+      #cursor-dot,
+      #cursor-ring {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">msb<span>()</span></a>
+
+    <div class="nav-center">
+      <a href="#about" class="nav-link" data-en="About" data-ar="عني">About</a>
+      <a href="#services" class="nav-link" data-en="Services" data-ar="الخدمات">Services</a>
+      <a href="#projects" class="nav-link" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="#oss" class="nav-link" data-en="Open Source" data-ar="المصدر المفتوح">Open Source</a>
+      <a href="#contact" class="nav-link" data-en="Contact" data-ar="تواصل">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">AR</button>
+      </div>
+      <button class="nav-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <span id="theme-icon">☀</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#projects" onclick="closeMenu()">Work</a>
+    <a href="#oss" onclick="closeMenu()">Open Source</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span data-en="Available for remote engagements" data-ar="متاح للعمل عن بُعد">Available for remote
+          engagements</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-en="Engineering" data-ar="هندسة">Engineering</span><br>
+        <span class="hi" data-en="High-Performance" data-ar="أنظمة">High-Performance</span><br>
+        <span class="lo" data-en="WordPress Systems." data-ar="ووردبريس عالية الأداء.">WordPress Systems.</span>
+      </h1>
+
+      <p class="hero-sub"
+        data-en="I architect scalable WordPress systems — custom plugins, distributed API integrations, and high-throughput WooCommerce engines for enterprises that demand precision."
+        data-ar="أهندس أنظمة ووردبريس قابلة للتوسع — إضافات مخصصة، تكاملات API موزعة، ومحركات WooCommerce عالية الأداء للمؤسسات التي تتطلب الدقة والاحترافية.">
+        I architect scalable WordPress systems — custom plugins, distributed API integrations, and high-throughput
+        WooCommerce engines for enterprises that demand precision.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#projects" class="cta-primary">
+          <span data-en="View Architectures →" data-ar="استعرض الأعمال →">View Architectures →</span>
+        </a>
+        <a href="#contact" class="cta-secondary">
+          <span data-en="Let's Talk" data-ar="تحدث معي">Let's Talk</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num"><span class="count" data-target="60">0</span>+</div>
+          <div class="hero-stat-label" data-en="Systems Deployed" data-ar="نظام مُسلَّم">Systems Deployed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span class="count" data-target="20">0</span>+</div>
+          <div class="hero-stat-label" data-en="Custom Plugins Engineered" data-ar="إضافة مخصصة">Custom Plugins
+            Engineered</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span class="count" data-target="95">0</span></div>
+          <div class="hero-stat-label" data-en="Avg. Lighthouse Performance" data-ar="متوسط أداء Lighthouse">Avg.
+            Lighthouse Performance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="sec-tag" data-en="About" data-ar="عني">About</div>
+    <h2 class="sec-title reveal" data-en="Systems Thinking<br>From First Principles."
+      data-ar="تفكير منظومي<br>من الأسس الأولى.">Systems Thinking<br>From First Principles.</h2>
+
+    <div class="about-grid">
+      <div class="reveal reveal-d1">
+        <p class="about-p"
+          data-en="I'm <strong>Mohamed Saleh Belaid</strong>, a WordPress Solutions Engineer & Systems Architect operating from Misrata, Libya — building for clients worldwide. My approach is engineering-first: every project is a system problem before it's a design problem."
+          data-ar="أنا <strong>محمد صالح بالعيد</strong>، مهندس حلول ووردبريس ومعماري أنظمة من مصراتة، ليبيا — أبني حلولاً للعملاء في جميع أنحاء العالم. نهجي هندسي أولاً: كل مشروع هو مشكلة نظام قبل أن يكون مشكلة تصميم.">
+          I'm <strong>Mohamed Saleh Belaid</strong>, a WordPress Solutions Engineer & Systems Architect operating from
+          Misrata, Libya — building for clients worldwide. My approach is engineering-first: every project is a system
+          problem before it's a design problem.
+        </p>
+        <p class="about-p"
+          data-en="I've rebuilt government-grade portals, engineered map-based delivery systems from scratch, and driven Lighthouse scores from the 20s to the 90s — through <strong>systematic diagnosis, not band-aids</strong>."
+          data-ar="أعدت بناء بوابات حكومية، وهندست أنظمة توصيل قائمة على الخرائط من الصفر، ورفعت درجات Lighthouse من العشرينيات إلى التسعينيات — من خلال <strong>التشخيص المنهجي، لا الحلول الترقيعية</strong>.">
+          I've rebuilt government-grade portals, engineered map-based delivery systems from scratch, and driven
+          Lighthouse scores from the 20s to the 90s — through <strong>systematic diagnosis, not band-aids</strong>.
+        </p>
+
+        <div class="award-badge">
+          <span>🏆</span>
+          <span><strong data-en="Best Programmer" data-ar="أفضل مبرمج">Best Programmer</strong> <span
+              data-en="— Hackathon 2025" data-ar="— هاكاثون 2025">— Hackathon 2025</span></span>
+        </div>
+
+        <div class="about-links">
+          <a href="https://github.com/x414i/" target="_blank" class="alink">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank" class="alink">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://t.me/x414i" target="_blank" class="alink">✈ Telegram</a>
+          <a href="mailto:muhammadbaled20@gmail.com" class="alink">✉ Email</a>
+        </div>
+      </div>
+
+      <div class="skill-bars reveal reveal-d2">
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">WordPress Architecture</span><span
+              class="skill-pct">97%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="97"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Plugin Engineering (OOP)</span><span
+              class="skill-pct">95%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="95"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">WooCommerce Systems</span><span
+              class="skill-pct">92%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="92"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">REST API Integration</span><span
+              class="skill-pct">90%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="90"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Performance Optimization</span><span
+              class="skill-pct">94%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="94"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Distributed Systems</span><span
+              class="skill-pct">85%</span></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="85"></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Technical SEO</span><span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-pct="88"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     CASE STUDIES
+══════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="sec-tag" data-en="Engineering Case Studies" data-ar="دراسات الحالة الهندسية">Engineering Case Studies
+    </div>
+    <h2 class="sec-title reveal" data-en="Architecture in the Wild." data-ar="هندسة واقعية في الميدان.">Architecture in
+      the Wild.</h2>
+    <p class="sec-desc reveal reveal-d1"
+      data-en="Each case study follows the same discipline: problem definition, architectural decision, and measurable outcome."
+      data-ar="كل دراسة حالة تتبع نفس المنهج: تعريف المشكلة، القرار المعماري، والنتيجة القابلة للقياس.">
+      Each case study follows the same discipline: problem definition, architectural decision, and measurable outcome.
+    </p>
+
+    <div class="bento-grid">
+
+      <!-- Card 1 -->
+      <div class="bento-card bc-1 reveal">
+        <div class="bc-num">
+          <span>01</span>
+          <span class="bc-type" data-en="Distributed System" data-ar="نظام موزع">Distributed System</span>
+        </div>
+        <h3 class="bc-title" data-en="Educational Sync Engine" data-ar="محرك المزامنة التعليمي">Educational Sync Engine
+        </h3>
+        <p class="bc-problem"
+          data-en="A multi-institution platform required real-time data synchronization across Web (React), Mobile (React Native), and Desktop (C#) clients simultaneously. Conflicting writes were causing data corruption — the architecture had no conflict-resolution layer."
+          data-ar="منصة متعددة المؤسسات تتطلب مزامنة بيانات فورية عبر عملاء الويب (React) والموبايل (React Native) وسطح المكتب (C#) في وقت واحد. التعديلات المتضاربة كانت تسبب تلف البيانات — لم يكن في البنية أي طبقة لحل التعارضات.">
+          A multi-institution platform required real-time data synchronization across Web (React), Mobile (React
+          Native), and Desktop (C#) clients simultaneously. Conflicting writes were causing data corruption — the
+          architecture had no conflict-resolution layer.
+        </p>
+        <div class="bc-metrics">
+          <div class="bc-metric">
+            <span class="bc-metric-val">3-Platform</span>
+            <span class="bc-metric-lbl" data-en="Unified API Hub" data-ar="مركز API موحد">Unified API Hub</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">Zero</span>
+            <span class="bc-metric-lbl" data-en="Data Conflicts Post-Deploy" data-ar="تعارضات بعد النشر">Data Conflicts
+              Post-Deploy</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">Δ-Sync</span>
+            <span class="bc-metric-lbl" data-en="Custom Delta Protocol" data-ar="بروتوكول دلتا مخصص">Custom Delta
+              Protocol</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bento-card bc-2 reveal reveal-d1">
+        <div class="bc-num">
+          <span>02</span>
+          <span class="bc-type" data-en="WooCommerce System" data-ar="نظام ووكومرس">WooCommerce System</span>
+        </div>
+        <h3 class="bc-title" data-en="Brioche Delivery Architecture" data-ar="نظام توصيل بريوش">Brioche Delivery
+          Architecture</h3>
+        <p class="bc-problem"
+          data-en="A food delivery operation needed a map-based ordering and delivery-zone system fully embedded in WooCommerce. No existing plugin supported the geospatial logic and state-machine order workflow required."
+          data-ar="عملية توصيل طعام احتاجت إلى نظام طلب قائم على الخرائط ومناطق توصيل مدمجة بالكامل في WooCommerce. لا توجد إضافة موجودة تدعم منطق الموقع الجغرافي وسير عمل الطلب المطلوب.">
+          A food delivery operation needed a map-based ordering and delivery-zone system fully embedded in WooCommerce.
+          No existing plugin supported the geospatial logic and state-machine order workflow required.
+        </p>
+        <div class="bc-metrics">
+          <div class="bc-metric">
+            <span class="bc-metric-val">OSM</span>
+            <span class="bc-metric-lbl" data-en="Zero Licensing Cost" data-ar="بلا تكاليف ترخيص">Zero Licensing
+              Cost</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">E2E</span>
+            <span class="bc-metric-lbl" data-en="Order → Assign → Deliver" data-ar="طلب → تعيين → توصيل">Order → Assign
+              → Deliver</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bento-card bc-3 reveal">
+        <div class="bc-num">
+          <span>03</span>
+          <span class="bc-type" data-en="Performance Rebuild" data-ar="إعادة بناء للأداء">Performance Rebuild</span>
+        </div>
+        <h3 class="bc-title" data-en="Lamma Platform Refactor" data-ar="إعادة هيكلة منصة لمّا">Lamma Platform Refactor
+        </h3>
+        <p class="bc-problem"
+          data-en="Lighthouse score: 23. Plugin count: 30. The platform was held together by patches on patches. A full architectural rebuild was the only path forward — incremental fixes had been exhausted."
+          data-ar="درجة Lighthouse: 23. عدد الإضافات: 30. المنصة كانت متماسكة بترقيعات فوق ترقيعات. إعادة البناء المعماري الكاملة كانت السبيل الوحيد للمضي قدماً.">
+          Lighthouse score: 23. Plugin count: 30. The platform was held together by patches on patches. A full
+          architectural rebuild was the only path forward — incremental fixes had been exhausted.
+        </p>
+        <div class="bc-metrics">
+          <div class="bc-metric">
+            <span class="bc-metric-val">23→95</span>
+            <span class="bc-metric-lbl" data-en="Lighthouse Score" data-ar="درجة Lighthouse">Lighthouse Score</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">30→15</span>
+            <span class="bc-metric-lbl" data-en="Plugin Reduction" data-ar="خفض الإضافات">Plugin Reduction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bento-card bc-4 reveal reveal-d1">
+        <div class="bc-num">
+          <span>04</span>
+          <span class="bc-type" data-en="Government Platform" data-ar="منصة حكومية">Government Platform</span>
+        </div>
+        <h3 class="bc-title" data-en="Misrata Municipality Portal" data-ar="بوابة بلدية مصراتة">Misrata Municipality
+          Portal</h3>
+        <p class="bc-problem"
+          data-en="A public-sector platform serving a city-level audience with critical security exposures, poor Core Web Vitals, and zero structured data — making critical civic services invisible to search engines and vulnerable to exploitation."
+          data-ar="منصة قطاع عام تخدم جمهور على مستوى المدينة، مع ثغرات أمنية حرجة، وضعف في Core Web Vitals، وغياب البيانات الهيكلية — مما يجعل الخدمات المدنية الحيوية غير مرئية لمحركات البحث وعرضة للاستغلال.">
+          A public-sector platform serving a city-level audience with critical security exposures, poor Core Web Vitals,
+          and zero structured data — making critical civic services invisible to search engines and vulnerable to
+          exploitation.
+        </p>
+        <div class="bc-metrics">
+          <div class="bc-metric">
+            <span class="bc-metric-val">Gov</span>
+            <span class="bc-metric-lbl" data-en="Grade Security Hardening" data-ar="تأمين بمستوى حكومي">Grade Security
+              Hardening</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">MU</span>
+            <span class="bc-metric-lbl" data-en="Must-Use Plugin Architecture" data-ar="بنية إضافات MU">Must-Use Plugin
+              Architecture</span>
+          </div>
+          <div class="bc-metric">
+            <span class="bc-metric-val">JSON-LD</span>
+            <span class="bc-metric-lbl" data-en="Schema + Tech SEO" data-ar="Schema + SEO تقني">Schema + Tech SEO</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+  <section id="services">
+    <div class="sec-tag" data-en="Core Competencies" data-ar="الكفاءات الأساسية">Core Competencies</div>
+    <h2 class="sec-title reveal" data-en="What I Engineer." data-ar="ما أهندسه.">What I Engineer.</h2>
+    <p class="sec-desc reveal reveal-d1"
+      data-en="Every engagement begins with the system. Features are outputs — architecture is the input."
+      data-ar="كل مشروع يبدأ بالنظام. الميزات هي مخرجات — المعمارية هي المدخل.">
+      Every engagement begins with the system. Features are outputs — architecture is the input.
+    </p>
+
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">⚙</div>
+        <div class="svc-title" data-en="Custom Plugin Engineering" data-ar="هندسة إضافات مخصصة">Custom Plugin
+          Engineering</div>
+        <p class="svc-desc"
+          data-en="OOP-architected WordPress plugins built to enterprise standards — hooks, filters, REST endpoints, and admin interfaces engineered with long-term maintainability in mind."
+          data-ar="إضافات ووردبريس مبنية بمعايير المؤسسات — hooks وfilters ونقاط REST وواجهات مشرف مهندَسة مع مراعاة قابلية الصيانة على المدى الطويل.">
+          OOP-architected WordPress plugins built to enterprise standards — hooks, filters, REST endpoints, and admin
+          interfaces engineered with long-term maintainability in mind.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">OOP</span><span class="tag">WP Hooks</span><span class="tag">Admin UI</span>
+        </div>
+      </div>
+
+      <div class="svc-card reveal reveal-d1">
+        <div class="svc-icon">🔗</div>
+        <div class="svc-title" data-en="API Integration & Data Sync" data-ar="تكامل API ومزامنة البيانات">API
+          Integration & Data Sync</div>
+        <p class="svc-desc"
+          data-en="Connecting WordPress to any external system — CRMs, mobile clients, desktop apps, and third-party data streams. Custom WP REST endpoints with authentication, rate limiting, and delta sync."
+          data-ar="ربط ووردبريس بأي نظام خارجي — CRMs وتطبيقات الموبايل وتطبيقات سطح المكتب وتدفقات البيانات الخارجية. نقاط WP REST مخصصة مع المصادقة وتحديد المعدل والمزامنة التفاضلية.">
+          Connecting WordPress to any external system — CRMs, mobile clients, desktop apps, and third-party data
+          streams. Custom WP REST endpoints with authentication, rate limiting, and delta sync.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">REST API</span><span class="tag">OAuth</span><span class="tag">Webhooks</span>
+        </div>
+      </div>
+
+      <div class="svc-card reveal reveal-d2">
+        <div class="svc-icon">🛒</div>
+        <div class="svc-title" data-en="WooCommerce Architecture" data-ar="معمارية ووكومرس">WooCommerce Architecture
+        </div>
+        <p class="svc-desc"
+          data-en="Advanced WooCommerce systems beyond the defaults — custom checkout flows, geospatial delivery engines, complex pricing logic, and order state machines."
+          data-ar="أنظمة WooCommerce متقدمة تتجاوز الإعدادات الافتراضية — تدفقات دفع مخصصة، محركات توصيل جغرافية، منطق تسعير معقد، وآلات حالة الطلبات.">
+          Advanced WooCommerce systems beyond the defaults — custom checkout flows, geospatial delivery engines, complex
+          pricing logic, and order state machines.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">Custom Checkout</span><span class="tag">Geospatial</span><span class="tag">State
+            Machine</span>
+        </div>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon">⚡</div>
+        <div class="svc-title" data-en="Web Vitals Optimization" data-ar="تحسين Core Web Vitals">Web Vitals Optimization
+        </div>
+        <p class="svc-desc"
+          data-en="Systematic performance audits with root-cause resolution. LCP, CLS, FID brought to target thresholds through code optimization — not caching hacks."
+          data-ar="تدقيقات أداء منهجية مع حل الأسباب الجذرية. LCP وCLS وFID تصل إلى عتبات مستهدفة من خلال تحسين الكود — لا الحيل المؤقتة.">
+          Systematic performance audits with root-cause resolution. LCP, CLS, FID brought to target thresholds through
+          code optimization — not caching hacks.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">Core Web Vitals</span><span class="tag">Lighthouse 95+</span>
+        </div>
+      </div>
+
+      <div class="svc-card reveal reveal-d1">
+        <div class="svc-icon">🏛</div>
+        <div class="svc-title" data-en="Legacy Refactoring" data-ar="إعادة هيكلة الكود القديم">Legacy Refactoring</div>
+        <p class="svc-desc"
+          data-en="Take over technically-indebted WordPress installations, perform deep audits, and rebuild them into maintainable, high-performance architectures. Surgical code replacement, not mass rewrites."
+          data-ar="تولي منشآت ووردبريس المثقلة بالديون التقنية، إجراء تدقيقات عميقة، وإعادة بنائها إلى معماريات قابلة للصيانة وعالية الأداء.">
+          Take over technically-indebted WordPress installations, perform deep audits, and rebuild them into
+          maintainable, high-performance architectures. Surgical code replacement, not mass rewrites.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">Audit</span><span class="tag">Refactor</span><span class="tag">Migration</span>
+        </div>
+      </div>
+
+      <div class="svc-card reveal reveal-d2">
+        <div class="svc-icon">🔒</div>
+        <div class="svc-title" data-en="Security Engineering" data-ar="هندسة الأمن">Security Engineering</div>
+        <p class="svc-desc"
+          data-en="Hardening WordPress installations to government and enterprise standards — MU-plugins for core lockdown, input sanitization audits, role-capability reviews, and penetration response."
+          data-ar="تأمين منشآت ووردبريس بمعايير حكومية ومؤسسية — MU-plugins لتأمين النواة، تدقيق التحقق من المدخلات، مراجعة الأدوار والصلاحيات، والاستجابة للاختراق.">
+          Hardening WordPress installations to government and enterprise standards — MU-plugins for core lockdown, input
+          sanitization audits, role-capability reviews, and penetration response.
+        </p>
+        <div class="svc-tags">
+          <span class="tag">MU-Plugins</span><span class="tag">Hardening</span><span class="tag">Audit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     OPEN SOURCE
+══════════════════════════════════════════ -->
+  <section id="oss">
+    <div class="sec-tag" data-en="Open Source" data-ar="المصدر المفتوح">Open Source</div>
+    <h2 class="sec-title reveal" data-en="Built in Public." data-ar="بُني أمام الجميع.">Built in Public.</h2>
+    <p class="sec-desc reveal reveal-d1"
+      data-en="Tools extracted from production systems and released to the WordPress ecosystem."
+      data-ar="أدوات مستخرجة من أنظمة الإنتاج وأُصدرت لمنظومة ووردبريس.">
+      Tools extracted from production systems and released to the WordPress ecosystem.
+    </p>
+
+    <div class="oss-grid">
+      <a href="https://github.com/x414i/" target="_blank" class="oss-card reveal">
+        <div class="oss-name">wp-i18n-translate</div>
+        <p class="oss-desc"
+          data-en="A developer utility for streamlining WordPress internationalization workflows — automating POT generation, string extraction, and RTL layout validation for complex multi-language plugins."
+          data-ar="أداة مطورين لتبسيط مسارات عمل التدويل في ووردبريس — أتمتة توليد POT، استخراج النصوص، والتحقق من تخطيط RTL للإضافات متعددة اللغات.">
+          A developer utility for streamlining WordPress internationalization workflows — automating POT generation,
+          string extraction, and RTL layout validation for complex multi-language plugins.
+        </p>
+        <div class="oss-meta">
+          <span>PHP</span><span>·</span><span>WordPress</span><span>·</span><span>Open Source</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/x414i/" target="_blank" class="oss-card reveal reveal-d1">
+        <div class="oss-name">wp-secure-guard</div>
+        <p class="oss-desc"
+          data-en="Security hardening plugin implementing battle-tested protection patterns used across production government and enterprise WordPress deployments — login protection, file integrity, and role auditing."
+          data-ar="إضافة تأمين تنفذ أنماط حماية مُجرَّبة في الإنتاج عبر منشآت ووردبريس حكومية ومؤسسية — حماية تسجيل الدخول، سلامة الملفات، وتدقيق الأدوار.">
+          Security hardening plugin implementing battle-tested protection patterns used across production government and
+          enterprise WordPress deployments — login protection, file integrity, and role auditing.
+        </p>
+        <div class="oss-meta">
+          <span>PHP</span><span>·</span><span>Security</span><span>·</span><span>Open Source</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="sec-tag" style="display:inline-flex;margin:0 auto 16px" data-en="Contact" data-ar="تواصل">Contact
+      </div>
+
+      <h2 class="contact-headline reveal">
+        <span data-en="Have a system" data-ar="هل لديك نظام">Have a system</span><br>
+        <span class="gold" data-en="worth engineering?" data-ar="يستحق الهندسة؟">worth engineering?</span>
+      </h2>
+
+      <p class="contact-sub reveal reveal-d1"
+        data-en="If you have a complex WordPress problem — performance crises, plugin architecture, distributed integrations, or government-scale systems — I want to hear about it."
+        data-ar="إذا كان لديك مشكلة ووردبريس معقدة — أزمات أداء، معمارية إضافات، تكاملات موزعة، أو أنظمة على نطاق حكومي — أريد أن أسمع عنها.">
+        If you have a complex WordPress problem — performance crises, plugin architecture, distributed integrations, or
+        government-scale systems — I want to hear about it.
+      </p>
+
+      <div class="contact-cards reveal reveal-d2">
+        <a href="mailto:muhammadbaled20@gmail.com" class="contact-card">
+          <span class="cc-label" data-en="Email" data-ar="البريد الإلكتروني">Email</span>
+          <span class="cc-val">muhammadbaled20@gmail.com</span>
+        </a>
+        <a href="tel:+218912906264" class="contact-card">
+          <span class="cc-label" data-en="Phone / WhatsApp" data-ar="الهاتف / واتساب">Phone / WhatsApp</span>
+          <span class="cc-val">+218 912 906 264</span>
+        </a>
+        <a href="https://t.me/x414i" target="_blank" class="contact-card">
+          <span class="cc-label">Telegram</span>
+          <span class="cc-val">t.me/x414i</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank" class="contact-card">
+          <span class="cc-label">LinkedIn</span>
+          <span class="cc-val">Mohamed Belaid</span>
+        </a>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleForm(event)">
+        <div class="frow">
+          <div class="fgrp">
+            <label data-en="Name" data-ar="الاسم">Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="fgrp">
+            <label data-en="Email" data-ar="البريد">Email</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="fgrp">
+          <label data-en="Project Type" data-ar="نوع المشروع">Project Type</label>
+          <input type="text" data-en-placeholder="e.g. Custom Plugin, WooCommerce System, Performance Audit"
+            data-ar-placeholder="مثال: إضافة مخصصة، نظام WooCommerce، تدقيق الأداء"
+            placeholder="e.g. Custom Plugin, WooCommerce System, Performance Audit">
+        </div>
+        <div class="fgrp">
+          <label data-en="Describe the System Problem" data-ar="صف مشكلة النظام">Describe the System Problem</label>
+          <textarea rows="5" placeholder="Describe the architecture challenge, scale, and constraints..."></textarea>
+        </div>
+        <button type="submit" class="btn-send" data-en="Initiate Contact →" data-ar="ابدأ التواصل →">Initiate Contact
+          →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-copy">
+      <span data-en="© 2025 Mohamed Saleh Belaid — WordPress Solutions Engineer"
+        data-ar="© 2026 محمد صالح بالعيد — مهندس حلول ووردبريس">© 2026 Mohamed Saleh Belaid — WordPress Solutions
+        Engineer</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/x414i/" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank">LinkedIn</a>
+      <a href="https://t.me/x414i" target="_blank">Telegram</a>
+      <a href="mailto:muhammadbaled20@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+  <script>
+    /* ─── THEME ─── */
+    let theme = localStorage.getItem('msb-theme') || 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
+
+    function toggleTheme() {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
+      localStorage.setItem('msb-theme', theme);
+    }
+
+    /* ─── LANGUAGE ─── */
+    let lang = 'en';
+    function setLang(l) {
+      lang = l;
+      const html = document.documentElement;
+      html.lang = l;
+      html.dir = l === 'ar' ? 'rtl' : 'ltr';
+      document.body.style.fontFamily = l === 'ar' ? "var(--font-ar)" : "var(--font-en)";
+
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-ar').classList.toggle('active', l === 'ar');
+
+      // Update all data-en / data-ar text nodes
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const txt = el.dataset[l];
+        if (txt) el.innerHTML = txt;
+      });
+      // Update placeholders
+      document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+        const ph = l === 'ar' ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        if (ph) el.placeholder = ph;
+      });
+    }
+
+    /* ─── MOBILE MENU ─── */
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+    /* ─── SCROLL REVEAL ─── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ─── COUNTER ─── */
+    const counters = document.querySelectorAll('.count');
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = '1';
+          const target = +e.target.dataset.target;
+          let v = 0; const step = target / 50;
+          const t = setInterval(() => {
+            v += step; if (v >= target) { v = target; clearInterval(t); }
+            e.target.textContent = Math.round(v);
+          }, 35);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => countObs.observe(c));
+
+    /* ─── SKILL BARS ─── */
+    const skillFills = document.querySelectorAll('.skill-fill');
+    const skillObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = '1';
+          e.target.style.width = e.target.dataset.pct + '%';
+        }
+      });
+    }, { threshold: 0.5 });
+    skillFills.forEach(f => skillObs.observe(f));
+
+    /* ─── BENTO CARD GLOW ─── */
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+        const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+
+    /* ─── FORM ─── */
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-send');
+      const orig = btn.textContent;
+      btn.textContent = lang === 'ar' ? 'تم الإرسال ✓' : 'Sent ✓';
+      btn.style.background = '#22C55E';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; e.target.reset(); }, 3500);
+    }
+
+    /* ─── CURSOR ─── */
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let rx = 0, ry = 0, mx = 0, my = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+    function animRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => { dot.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.transform = 'translate(-50%,-50%) scale(1.5)'; ring.style.opacity = '0.3'; });
+      el.addEventListener('mouseleave', () => { dot.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '1'; });
+    });
+
+    /* ─── 3D HERO CANVAS ─── */
+    (function initHero3D() {
+      const canvas = document.getElementById('hero-canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+      // Fallback to CSS particle field if WebGL unavailable
+      if (!gl) { initCSSParticles(); return; }
+
+      function resize() {
+        canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
+        canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Vertex shader
+      const vsrc = `
+    attribute vec3 pos;
+    attribute float size;
+    uniform mat4 mvp;
+    uniform float time;
+    void main(){
+      vec3 p = pos;
+      p.y += sin(time * 0.4 + pos.x * 2.0) * 0.04;
+      p.x += cos(time * 0.3 + pos.z * 1.5) * 0.03;
+      gl_Position = mvp * vec4(p, 1.0);
+      gl_PointSize = size * (1.0 + 0.3 * sin(time + pos.x * 5.0));
+    }
+  `;
+      const fsrc = `
+    precision mediump float;
+    void main(){
+      float d = distance(gl_PointCoord, vec2(0.5));
+      if(d > 0.5) discard;
+      gl_FragColor = vec4(0.957, 0.624, 0.043, (1.0 - d * 2.0) * 0.7);
+    }
+  `;
+
+      function compileShader(src, type) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s); return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(vsrc, gl.VERTEX_SHADER));
+      gl.attachShader(prog, compileShader(fsrc, gl.FRAGMENT_SHADER));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      // Generate particles
+      const N = 180;
+      const positions = [], sizes = [];
+      // Cluster 1: sphere of points
+      for (let i = 0; i < N; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 0.5 + Math.random() * 0.5;
+        positions.push(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+        sizes.push(2 + Math.random() * 3);
+      }
+
+      const posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+      const sizeBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(sizes), gl.STATIC_DRAW);
+
+      const posLoc = gl.getAttribLocation(prog, 'pos');
+      const sizeLoc = gl.getAttribLocation(prog, 'size');
+      const mvpLoc = gl.getUniformLocation(prog, 'mvp');
+      const timeLoc = gl.getUniformLocation(prog, 'time');
+
+      // Lines between nearby particles (index pairs)
+      const lineIdxs = [];
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dx = positions[i * 3] - positions[j * 3];
+          const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+          const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < 0.18) lineIdxs.push(i, j);
+        }
+      }
+      const idxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(lineIdxs), gl.STATIC_DRAW);
+
+      // Line shader
+      const vsrc2 = `
+    attribute vec3 pos;
+    uniform mat4 mvp;
+    uniform float time;
+    void main(){
+      vec3 p = pos;
+      p.y += sin(time * 0.4 + pos.x * 2.0) * 0.04;
+      p.x += cos(time * 0.3 + pos.z * 1.5) * 0.03;
+      gl_Position = mvp * vec4(p, 1.0);
+    }
+  `;
+      const fsrc2 = `precision mediump float; void main(){ gl_FragColor = vec4(0.957,0.624,0.043,0.12); }`;
+      const prog2 = gl.createProgram();
+      gl.attachShader(prog2, compileShader(vsrc2, gl.VERTEX_SHADER));
+      gl.attachShader(prog2, compileShader(fsrc2, gl.FRAGMENT_SHADER));
+      gl.linkProgram(prog2);
+
+      const posLoc2 = gl.getAttribLocation(prog2, 'pos');
+      const mvpLoc2 = gl.getUniformLocation(prog2, 'mvp');
+      const timeLoc2 = gl.getUniformLocation(prog2, 'time');
+
+      let mouseX = 0, mouseY = 0;
+      document.addEventListener('mousemove', e => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
+        mouseY = -(e.clientY / window.innerHeight - 0.5) * 0.3;
+      });
+
+      function mat4Mul(a, b) { /* 4x4 row-major multiply */
+        const r = new Float32Array(16);
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+          r[i * 4 + j] = 0; for (let k = 0; k < 4; k++) r[i * 4 + j] += a[i * 4 + k] * b[k * 4 + j];
+        } return r;
+      }
+      function perspective(fov, aspect, near, far) {
+        const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+        return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+      }
+      function rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0, 0, 0, 0, 1]); }
+      function rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, 0, 0, 0, 1]); }
+      function translate(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); }
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      let t0 = performance.now();
+      function draw(ts) {
+        const t = (ts - t0) * 0.001;
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+
+        const proj = perspective(0.7, canvas.width / canvas.height, 0.1, 100);
+        const view = translate(0, 0, -2.8);
+        const ry = rotY(t * 0.12 + mouseX);
+        const rx = rotX(t * 0.06 + mouseY);
+        const mvp = mat4Mul(proj, mat4Mul(view, mat4Mul(ry, rx)));
+
+        // Draw lines
+        gl.useProgram(prog2);
+        gl.uniformMatrix4fv(mvpLoc2, false, mvp);
+        gl.uniform1f(timeLoc2, t);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.enableVertexAttribArray(posLoc2);
+        gl.vertexAttribPointer(posLoc2, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.drawElements(gl.LINES, lineIdxs.length, gl.UNSIGNED_SHORT, 0);
+
+        // Draw points
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(mvpLoc, false, mvp);
+        gl.uniform1f(timeLoc, t);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+        gl.enableVertexAttribArray(sizeLoc);
+        gl.vertexAttribPointer(sizeLoc, 1, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.POINTS, 0, N);
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+
+      function initCSSParticles() {
+        canvas.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+
+</html>

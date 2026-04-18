@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Saleh Belaid — WordPress Solutions Engineer</title>
+    <meta name="description"
+        content="WordPress Solutions Engineer specializing in custom systems, WooCommerce, plugin development, and scalable architectures. 60+ projects delivered.">
+    <meta name="keywords"
+        content="WordPress Developer, WooCommerce Developer, Custom WordPress Plugins, WordPress Engineer Libya">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav>
+        <a href="#hero" class="nav-logo">MSB<span>.</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀</button>
+            <a href="#contact" class="btn-hire">Hire Me →</a>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#about" onclick="closeMobile()">About</a>
+        <a href="#services" onclick="closeMobile()">Services</a>
+        <a href="#projects" onclick="closeMobile()">Work</a>
+        <a href="#contact" onclick="closeMobile()">Contact</a>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+
+        <div class="hero-tag">
+            Available for new projects
+        </div>
+
+        <h1 class="hero-title">
+            WordPress<br>
+            <span class="accent">Solutions</span><br>
+            <span class="dim">Engineer.</span>
+        </h1>
+
+        <p class="hero-sub">
+            I don't build websites. I architect scalable WordPress systems — custom plugins, high-performance
+            WooCommerce engines, and complex integrations that solve real business problems.
+        </p>
+
+        <div class="hero-ctas">
+            <a href="#projects" class="btn-primary">View My Work →</a>
+            <a href="#contact" class="btn-secondary">Start a Project</a>
+        </div>
+
+        <div class="hero-meta">
+            <div class="hero-meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+                Misrata, Libya — Remote Global
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                </svg>
+                60+ Projects Shipped
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                Open Source Contributor
+            </div>
+        </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <div id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-num"><span class="count" data-target="60">0</span>+</div>
+                <div class="stat-label">WordPress Projects Delivered</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-1">
+                <div class="stat-num"><span class="count" data-target="20">0</span>+</div>
+                <div class="stat-label">Custom Plugins Built</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-2">
+                <div class="stat-num"><span class="count" data-target="95">0</span></div>
+                <div class="stat-label">Peak Lighthouse Score Achieved</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-3">
+                <div class="stat-num"><span class="count" data-target="2">0</span></div>
+                <div class="stat-label">Open Source Projects</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <section id="about">
+        <div class="section-tag">About</div>
+        <h2 class="section-title reveal">Built on Systems Thinking</h2>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>
+                    I'm <strong>Mohamed Saleh Belaid</strong>, a WordPress Solutions Engineer based in Misrata, Libya —
+                    working with clients globally. I approach every project not as a development task, but as an
+                    <strong>engineering problem</strong>.
+                </p>
+                <p>
+                    My work spans distributed systems, custom plugin architecture, WooCommerce engines, and
+                    performance-critical rebuilds. I specialize in situations where off-the-shelf solutions don't cut it
+                    — where the problem is complex and the stakes are high.
+                </p>
+                <p>
+                    I've rebuilt government platforms, engineered map-based delivery systems, and reduced page load
+                    times from 23 to 95 on the Lighthouse scale. Not by coincidence — by <strong>systematic diagnosis
+                        and surgical execution</strong>.
+                </p>
+
+                <div class="about-links">
+                    <a href="https://github.com/x414i/" target="_blank" class="link-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank" class="link-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://t.me/x414i" target="_blank" class="link-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                        </svg>
+                        Telegram
+                    </a>
+                    <a href="mailto:muhammadbaled20@gmail.com" class="link-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        Email
+                    </a>
+                </div>
+            </div>
+
+            <div class="strengths reveal reveal-delay-1">
+                <div class="strength-row">
+                    <span class="strength-name">WordPress Architecture</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="97" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="strength-row">
+                    <span class="strength-name">Custom Plugin Development</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="95" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="strength-row">
+                    <span class="strength-name">WooCommerce Engineering</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="90" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="strength-row">
+                    <span class="strength-name">REST API Integration</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="88" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="strength-row">
+                    <span class="strength-name">Performance Optimization</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="93" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="strength-row">
+                    <span class="strength-name">System Architecture</span>
+                    <div class="strength-bar-wrap">
+                        <div class="strength-bar" data-width="85" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SERVICES ── -->
+    <section id="services">
+        <div class="section-tag">Services</div>
+        <h2 class="section-title reveal">What I Engineer</h2>
+        <p class="section-desc reveal">Every engagement starts with understanding the system — not just the feature
+            request.</p>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">⚙</div>
+                <div class="service-title">Custom WordPress Development</div>
+                <p class="service-desc">Bespoke themes, child themes, and full-stack WordPress architectures built for
+                    scale — not templates.</p>
+                <div class="service-tags">
+                    <span class="tag">Custom Themes</span>
+                    <span class="tag">CPT & ACF</span>
+                    <span class="tag">Gutenberg Blocks</span>
+                </div>
+            </div>
+
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon">🔌</div>
+                <div class="service-title">Plugin Development</div>
+                <p class="service-desc">20+ custom plugins shipped. From internal admin tools to user-facing systems —
+                    built to OOP standards with proper hooks.</p>
+                <div class="service-tags">
+                    <span class="tag">OOP Architecture</span>
+                    <span class="tag">WP Hooks</span>
+                    <span class="tag">Admin UI</span>
+                </div>
+            </div>
+
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon">🛒</div>
+                <div class="service-title">WooCommerce Systems</div>
+                <p class="service-desc">Advanced WooCommerce customization: custom checkout flows, payment logic,
+                    delivery workflows, and product systems.</p>
+                <div class="service-tags">
+                    <span class="tag">Custom Checkout</span>
+                    <span class="tag">Order Logic</span>
+                    <span class="tag">Map Delivery</span>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⚡</div>
+                <div class="service-title">Performance Optimization</div>
+                <p class="service-desc">Systematic performance audits and rebuilds. Lighthouse scores improved from the
+                    20s to the 90s — through code, not band-aids.</p>
+                <div class="service-tags">
+                    <span class="tag">Core Web Vitals</span>
+                    <span class="tag">Plugin Audit</span>
+                    <span class="tag">Caching Strategy</span>
+                </div>
+            </div>
+
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon">🔗</div>
+                <div class="service-title">REST API Integrations</div>
+                <p class="service-desc">Connect WordPress to any external system — CRMs, mobile apps, desktop clients,
+                    third-party data sources, and custom endpoints.</p>
+                <div class="service-tags">
+                    <span class="tag">WP REST API</span>
+                    <span class="tag">OAuth</span>
+                    <span class="tag">Webhooks</span>
+                </div>
+            </div>
+
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon">🔄</div>
+                <div class="service-title">System Rebuilds</div>
+                <p class="service-desc">Take over legacy WordPress installations, diagnose root causes, and rebuild them
+                    into maintainable, high-performance systems.</p>
+                <div class="service-tags">
+                    <span class="tag">Audit & Diagnosis</span>
+                    <span class="tag">Migration</span>
+                    <span class="tag">Refactoring</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section id="projects">
+        <div class="section-tag">Case Studies</div>
+        <h2 class="section-title reveal">Selected Work</h2>
+        <p class="section-desc reveal">Problems solved, systems built, results measured.</p>
+
+        <div class="projects-list">
+
+            <!-- Project 1 -->
+            <div class="project-item reveal">
+                <div>
+                    <div class="proj-meta">
+                        <span class="proj-num">01</span>
+                        <span class="proj-type">Distributed System</span>
+                    </div>
+                    <h3 class="proj-title">Educational Sync System</h3>
+                    <p class="proj-problem">
+                        A multi-platform educational platform required real-time synchronization across web, mobile, and
+                        desktop clients. Conflicting data states were causing corruption and user frustration — the
+                        system had no single source of truth.
+                    </p>
+                    <p class="proj-solution">
+                        <strong>Solution:</strong> Engineered a WordPress-powered API hub acting as the central sync
+                        layer. Implemented conflict resolution logic, optimistic locking, and event-driven state
+                        management across all three clients. Built custom REST endpoints with delta sync to minimize
+                        payload.
+                    </p>
+                </div>
+                <div class="proj-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Architecture</span>
+                        <span class="metric-value">3-Platform</span>
+                        <span class="metric-sub">Web · Mobile · Desktop</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Key Achievement</span>
+                        <span class="metric-value">Zero Conflicts</span>
+                        <span class="metric-sub">Resolved data sync issues post-deploy</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Integration</span>
+                        <span class="metric-value">REST API</span>
+                        <span class="metric-sub">Custom delta sync protocol</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-item reveal">
+                <div>
+                    <div class="proj-meta">
+                        <span class="proj-num">02</span>
+                        <span class="proj-type">WooCommerce System</span>
+                    </div>
+                    <h3 class="proj-title">Brioche Delivery Platform</h3>
+                    <p class="proj-problem">
+                        A food delivery business needed a map-based ordering system fully integrated into WooCommerce.
+                        No existing plugin supported the required delivery zone logic and real-time order workflow they
+                        needed.
+                    </p>
+                    <p class="proj-solution">
+                        <strong>Solution:</strong> Built a custom hybrid mapping engine using OpenStreetMap (zero
+                        licensing cost vs Google Maps), integrated directly into WooCommerce checkout. Delivery zones,
+                        driver assignment, and order state machine built as a single custom plugin system.
+                    </p>
+                </div>
+                <div class="proj-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Map Engine</span>
+                        <span class="metric-value">Custom OSM</span>
+                        <span class="metric-sub">No licensing fees — fully owned</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">System Type</span>
+                        <span class="metric-value">End-to-End</span>
+                        <span class="metric-sub">Order → Assignment → Delivery</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Integration</span>
+                        <span class="metric-value">WooCommerce</span>
+                        <span class="metric-sub">Native checkout + order flow</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-item reveal">
+                <div>
+                    <div class="proj-meta">
+                        <span class="proj-num">03</span>
+                        <span class="proj-type">Performance Rebuild</span>
+                    </div>
+                    <h3 class="proj-title">Lamma — Complete System Rebuild</h3>
+                    <p class="proj-problem">
+                        The site was slow (Lighthouse: 23), bloated with 30 plugins, and getting worse with every
+                        update. Previous developers had patched on top of patches. The system needed to be dismantled
+                        and rebuilt — not patched again.
+                    </p>
+                    <p class="proj-solution">
+                        <strong>Solution:</strong> Full audit of plugin dependencies and technical debt. Replaced 15
+                        plugins with native code. Rebuilt theme architecture from scratch with performance-first design.
+                        Result: 4× performance improvement with a 50% reduction in system complexity.
+                    </p>
+                </div>
+                <div class="proj-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Lighthouse Score</span>
+                        <span class="metric-value">23 → 95</span>
+                        <span class="metric-sub">4× performance improvement</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Plugin Reduction</span>
+                        <span class="metric-value">30 → 15</span>
+                        <span class="metric-sub">50% less complexity</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Approach</span>
+                        <span class="metric-value">Full Rebuild</span>
+                        <span class="metric-sub">Not patched — re-architected</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-item reveal">
+                <div>
+                    <div class="proj-meta">
+                        <span class="proj-num">04</span>
+                        <span class="proj-type">Government Platform</span>
+                    </div>
+                    <h3 class="proj-title">Misrata Municipality Website</h3>
+                    <p class="proj-problem">
+                        A government-level website serving a large public audience with serious performance issues,
+                        accessibility gaps, and poor search visibility — affecting public trust and discoverability of
+                        critical services.
+                    </p>
+                    <p class="proj-solution">
+                        <strong>Solution:</strong> Systematic SEO audit, heading structure overhaul, structured data
+                        implementation, and performance hardening. Accessibility improvements aligned with government
+                        digital standards. The site now ranks and performs at a level appropriate for public-sector use.
+                    </p>
+                </div>
+                <div class="proj-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Sector</span>
+                        <span class="metric-value">Government</span>
+                        <span class="metric-sub">Public sector, high visibility</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Focus Areas</span>
+                        <span class="metric-value">SEO + Perf</span>
+                        <span class="metric-sub">Organic reach & load speed</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Impact</span>
+                        <span class="metric-value">Public Scale</span>
+                        <span class="metric-sub">City-level audience served</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── OPEN SOURCE ── -->
+    <section id="oss">
+        <div class="section-tag">Open Source</div>
+        <h2 class="section-title reveal">Built & Shared</h2>
+        <p class="section-desc reveal">Contributing to the ecosystem — solutions extracted from real projects and
+            published for the community.</p>
+
+        <div class="oss-grid">
+            <a href="https://github.com/x414i/" target="_blank" class="oss-card reveal">
+                <div class="oss-icon">🌐</div>
+                <div class="oss-name">wp-i18n-translate</div>
+                <p class="oss-desc">A developer tool for WordPress internationalization — streamlining the i18n workflow
+                    for complex multi-language WordPress projects.</p>
+                <div class="oss-footer">
+                    <span>PHP</span>
+                    <span>·</span>
+                    <span>WordPress</span>
+                    <span>·</span>
+                    <span>Open Source</span>
+                </div>
+            </a>
+
+            <a href="https://github.com/x414i/" target="_blank" class="oss-card reveal reveal-delay-1">
+                <div class="oss-icon">🔒</div>
+                <div class="oss-name">wp-secure-guard</div>
+                <p class="oss-desc">A WordPress security hardening plugin — implementing battle-tested protection
+                    patterns used across production sites in high-risk environments.</p>
+                <div class="oss-footer">
+                    <span>PHP</span>
+                    <span>·</span>
+                    <span>Security</span>
+                    <span>·</span>
+                    <span>Open Source</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+        <div class="contact-inner">
+            <div class="section-tag" style="margin:0 auto 16px;display:inline-flex">Contact</div>
+            <h2 class="contact-headline reveal">
+                Let's build<br>something solid.
+            </h2>
+            <p class="contact-sub reveal">
+                If you have a WordPress problem worth solving — complex systems, performance crises, or custom
+                engineering challenges — I'd like to hear about it.
+            </p>
+
+            <div class="contact-grid reveal">
+                <a href="mailto:muhammadbaled20@gmail.com" class="contact-link">
+                    <span class="contact-link-label">Email</span>
+                    <span class="contact-link-val">muhammadbaled20@gmail.com</span>
+                </a>
+                <a href="tel:+218912906264" class="contact-link">
+                    <span class="contact-link-label">Phone / WhatsApp</span>
+                    <span class="contact-link-val">+218 912 906 264</span>
+                </a>
+                <a href="https://t.me/x414i" target="_blank" class="contact-link">
+                    <span class="contact-link-label">Telegram</span>
+                    <span class="contact-link-val">t.me/x414i</span>
+                </a>
+                <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank" class="contact-link">
+                    <span class="contact-link-label">LinkedIn</span>
+                    <span class="contact-link-val">Mohamed Belaid</span>
+                </a>
+            </div>
+
+            <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Project Type</label>
+                    <input type="text" placeholder="e.g. Custom Plugin, WooCommerce, Performance Audit">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Describe your project or problem..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-copy">© 2025 Mohamed Saleh Belaid — WordPress Solutions Engineer</div>
+        <div class="footer-links">
+            <a href="https://github.com/x414i/" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohamed-belaid-499874384" target="_blank">LinkedIn</a>
+            <a href="https://t.me/x414i" target="_blank">Telegram</a>
+            <a href="mailto:muhammadbaled20@gmail.com">Email</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
